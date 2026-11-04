@@ -32,7 +32,7 @@
         ];
       in
       {
-        devShell = pkgs.mkShell {
+        devShell = pkgs.mkShellNoCC {
           inherit buildInputs;
           shellHook = ''
             alias la="eza -lA"
