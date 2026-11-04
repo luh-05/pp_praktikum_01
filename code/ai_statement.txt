@@ -1,0 +1,44 @@
+Es wurden in der Bearbeitung nur herkömmiche kontextbezogene code-completion/linting systeme verwendet.
+
+Die verwendeten Rditoren sind Microsoft Visual Studio 26 und Neovim/Lazyvim.
+
+Für Visual Studio:
+- alle KI features der IDE sowie von Intellisense wurden deaktiviert
+
+Für Neovim intallierte plugins:
+- animotion
+- autoclose
+- auto-session
+- blink
+- colorful-menu
+- comment
+- flash
+- hardtime
+- hlslens
+- lazydev
+- lazygit
+- lspsaga
+- lualine
+- mini
+- neo-tree
+- nightfox
+- noice
+- nvim-lint
+- nvim-lspconfig
+- nvim-tmux-nativation
+- oil
+- screenkey
+- snacks
+- spectre
+- ssr
+- symbol-usage
+- tabby
+- telescope
+- tiny-inline-diagnostic
+- todo-comments
+- toggleterm
+- treesitter
+- typr
+- typst-preview
+- visimatch
+- which-key
