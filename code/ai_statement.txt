@@ -1,6 +1,6 @@
 Es wurden in der Bearbeitung nur herkömmiche kontextbezogene code-completion/linting systeme verwendet.
 
-Die verwendeten Rditoren sind Microsoft Visual Studio 26 und Neovim/Lazyvim.
+Die verwendeten Editoren sind Microsoft Visual Studio 26 und Neovim/Lazyvim.
 
 Für Visual Studio:
 - alle KI features der IDE sowie von Intellisense wurden deaktiviert
@@ -42,3 +42,5 @@ Für Neovim intallierte plugins:
 - typst-preview
 - visimatch
 - which-key
+
+Lazyvim wurde bis auf das Plugin "hardtime" bei der Standardkonfiguration belassen.
