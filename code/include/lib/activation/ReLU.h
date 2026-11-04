@@ -7,7 +7,7 @@
 namespace dnn {
 
 class ReLU : public ActivationFunction {
-  virtual ~ReLU() {};
+  ~ReLU() {};
 
   virtual double activation(double x);
   virtual double activationBackwards(double x);
