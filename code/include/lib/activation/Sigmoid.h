@@ -4,5 +4,14 @@
 
 #include <string>
 
-class Sigmoid {
-};
+namespace dnn {
+
+	class Sigmoid : public ActivationFunction {
+		~Sigmoid() {};
+
+		virtual double activation(double x);
+		virtual double activationBackwards(double x);
+		virtual std::string getName() const;
+	};
+
+} // namespace dnn
