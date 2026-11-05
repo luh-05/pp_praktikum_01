@@ -8,7 +8,7 @@ namespace dnn {
 
 // Sigmoid whose output is linearly rescaled from (0, 1) to (min, max).
 class ScaledSigmoid : public ActivationFunction {
-
+public:
   ScaledSigmoid(double min, double max);
 
   ~ScaledSigmoid() {};
