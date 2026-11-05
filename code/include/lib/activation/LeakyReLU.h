@@ -7,6 +7,7 @@
 namespace dnn {
 
 class LeakyReLU : public ActivationFunction {
+public:
   ~LeakyReLU() {};
 
   virtual double activation(double x);

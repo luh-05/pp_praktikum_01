@@ -6,12 +6,13 @@
 
 namespace dnn {
 
-	class Sigmoid : public ActivationFunction {
-		~Sigmoid() {};
+class Sigmoid : public ActivationFunction {
+public:
+  ~Sigmoid() {};
 
-		virtual double activation(double x);
-		virtual double activationBackwards(double x);
-		virtual std::string getName() const;
-	};
+  virtual double activation(double x);
+  virtual double activationBackwards(double x);
+  virtual std::string getName() const;
+};
 
 } // namespace dnn
