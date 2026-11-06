@@ -4,6 +4,11 @@
 
 namespace dnn {
 
+ScaledSigmoid::ScaledSigmoid(double min, double max) {
+  this->min = min;
+  this->max = max;
+}
+
 double ScaledSigmoid::activation(double x) {
   return min + (max - min) * (1 / (1 + std::exp(-x)));
 }

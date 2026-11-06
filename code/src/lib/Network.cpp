@@ -1,44 +1,79 @@
+#include "Layer.h"
+#include "activation/ActivationFunction.h"
+#include "loss/LossFunction.h"
 #include <Network.h>
 
+#include <cstddef>
+#include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <vector>
 
 namespace dnn {
 
-void Network::setLossFunction(LossFunction* lossFunction) {
-    delete this->ownedLossFunction;
-    this->ownedLossFunction = lossFunction;
+Network::Network(
+    std::vector<std::tuple<std::vector<std::vector<double>>,
+                           std::vector<double>, ActivationFunction *>>
+        layerParameters,
+    LossFunction *lossFunction) {
+  this->ownedLossFunction = lossFunction;
+  for (size_t i = 0; i < layerParameters.size(); ++i) {
+    addLayer(std::get<0>(layerParameters.at(i)).size(),
+             std::get<0>(layerParameters.at(i)).at(0).size(),
+             std::get<2>(layerParameters.at(i)));
+    this->layers.at(i)->setParameters(std::get<0>(layerParameters.at(i)),
+                                      std::get<1>(layerParameters.at(i)));
+  }
 }
 
-const LossFunction* Network::getLossFunction() const {
-    return ownedLossFunction;
+Network::~Network() {
+  for (auto *l : this->layers) {
+    delete l;
+  }
+  delete this->ownedLossFunction; // vllt nicht
 }
 
-const std::vector<double>& Network::getOutput() const {
-    return output;
+Network &Network::addLayer(uint64_t inputDim, uint64_t outputDim,
+                           ActivationFunction *activationFunction) {
+  uint64_t layerID = this->layers.size();
+  this->layers.push_back(
+      new Layer(layerID, nextSeed, inputDim, outputDim, activationFunction));
+  this->nextSeed += 1;
+  return *this;
 }
 
-const std::vector<double>& Network::getCostHistory() const {
-    return costHistory;
+// was here
+
+void Network::setLossFunction(LossFunction *lossFunction) {
+  delete this->ownedLossFunction;
+  this->ownedLossFunction = lossFunction;
 }
 
-const std::vector<double>& Network::getAccuracyHistory() const {
-    return accuracyHistory;
+const LossFunction *Network::getLossFunction() const {
+  return ownedLossFunction;
 }
 
-const std::vector<Layer*>& Network::getLayers() const {
-    return layers;
+const std::vector<double> &Network::getOutput() const { return output; }
+
+const std::vector<double> &Network::getCostHistory() const {
+  return costHistory;
 }
 
-void Network::setLayers(std::vector<Layer*> newLayers) {
-    for (Layer* layer : layers) {
-        delete layer;
-    }
-    layers = std::move(newLayers);
-    initialInput.clear();
-    output.clear();
-    costHistory.clear();
-    accuracyHistory.clear();
+const std::vector<double> &Network::getAccuracyHistory() const {
+  return accuracyHistory;
 }
 
+const std::vector<Layer *> &Network::getLayers() const { return layers; }
+
+void Network::setLayers(std::vector<Layer *> newLayers) {
+  for (Layer *layer : layers) {
+    delete layer;
+  }
+  layers = std::move(newLayers);
+  initialInput.clear();
+  output.clear();
+  costHistory.clear();
+  accuracyHistory.clear();
 }
+
+} // namespace dnn
