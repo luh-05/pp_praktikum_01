@@ -67,6 +67,10 @@ void Layer::forwardPropagation(const std::vector<double> &previousLayerOutput) {
   }
 }
 
+void Layer::backwardPropagation(
+    const std::vector<double> &dActivationOutput,
+    const std::vector<double> &previousLayerOutput) {}
+
 uint64_t Layer::getId() const { return id; }
 
 const std::string &Layer::getName() const { return name; }
