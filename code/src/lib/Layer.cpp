@@ -144,6 +144,34 @@ void Layer::updateParameters(const std::vector<std::vector<double>> &dWeights,
   }
 }
 
+void Layer::commitToWeights(double learningRate) {
+  for (size_t j = 0; j < this->layerOutputSize; j++) {
+    for (size_t i = 0; i < this->layerOutputSize; i++) {
+      auto &accDWeight = this->accumulatedDWeights.at(i).at(j);
+
+      accDWeight /= numProcessedSamples;
+    }
+
+    auto &accDBias = this->accumulatedDBias.at(j);
+
+    accDBias /= numProcessedSamples;
+  }
+
+  this->updateParameters(this->dWeights, this->dBias, learningRate);
+
+  for (auto &v : this->accumulatedDWeights) {
+    for (auto &v2 : v) {
+      v2 = 0.0;
+    }
+  }
+
+  for (auto &v : this->accumulatedDBias) {
+    v = 0.0;
+  }
+
+  this->numProcessedSamples = 0;
+}
+
 uint64_t Layer::getId() const { return id; }
 
 const std::string &Layer::getName() const { return name; }
