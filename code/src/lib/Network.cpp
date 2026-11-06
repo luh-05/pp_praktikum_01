@@ -42,6 +42,13 @@ Network &Network::addLayer(uint64_t inputDim, uint64_t outputDim,
   return *this;
 }
 
+const std::vector<double> &Network::getLayerInput(uint64_t layerId) const {
+  if (layerId <= 0) {
+    return initialInput;
+  }
+  return layers.at(layerId - 1)->getActivationOutput();
+}
+
 // was here
 
 void Network::setLossFunction(LossFunction *lossFunction) {
