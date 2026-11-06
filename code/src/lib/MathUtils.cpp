@@ -42,9 +42,9 @@ std::vector<double> encodeAsOneHot(double value, std::size_t numClasses) {
 template <class T> std::vector<double> normalize(const std::vector<T> &values) {
   auto n = std::vector<T>(values);
 
-  auto &max = values[0];
-  for (const auto &v : values) {
-    if (v > max) {
+  auto *max = values;
+  for (const auto *v : values) {
+    if (*v > *max) {
       max = v;
     }
   }
