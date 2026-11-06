@@ -2,15 +2,15 @@
 
 /*
 Fill in the names of the group members that implemented the individual tasks.
-Multiple authors as well as the full group can be named per task. 
+Multiple authors as well as the full group can be named per task.
 Example: #define AUTHORS_3_A "Tim Heldmann, Lukas Rothenberger"
 */
 
-#define AUTHORS_3_A ""
-#define AUTHORS_3_B ""
+#define AUTHORS_3_A "Tom Schaefer, Laurin von Bergmann, Lasse Hueffler"
+#define AUTHORS_3_B "Tom Schaefer, Laurin von Bergmann, Lasse Hueffler"
 
-#define AUTHORS_4_A ""
-#define AUTHORS_4_B ""
+#define AUTHORS_4_A "Tom Schaefer"
+#define AUTHORS_4_B "Lasse Hueffler"
 
 #define AUTHORS_5_A ""
 #define AUTHORS_5_B ""
