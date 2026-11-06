@@ -126,6 +126,23 @@ void Layer::backwardPropagation(
     dPrevLayOut = dnn::dotProduct(weightsColumn, dPreActivation);
   }
 }
+void Layer::updateParameters(const std::vector<std::vector<double>> &dWeights,
+                             const std::vector<double> &dBias,
+                             double learningRate) {
+  for (size_t j = 0; j < this->layerOutputSize; j++) {
+    for (size_t i = 0; i < this->layerOutputSize; i++) {
+      auto &weight = this->weights.at(i).at(j);
+      const auto &dWeight = dWeights.at(i).at(j);
+
+      weight -= learningRate * dWeight;
+    }
+
+    auto &bias = this->bias.at(j);
+    const auto &dB = dBias.at(j);
+
+    bias -= learningRate * dB;
+  }
+}
 
 uint64_t Layer::getId() const { return id; }
 
