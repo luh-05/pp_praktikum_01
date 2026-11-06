@@ -14,8 +14,8 @@ Example: #define AUTHORS_3_A "Tim Heldmann, Lukas Rothenberger"
 
 #define AUTHORS_5_A "Tom Schaefer, Lasse Hueffler"
 #define AUTHORS_5_B "Lasse Hueffler"
-#define AUTHORS_5_C ""
-#define AUTHORS_5_D ""
+#define AUTHORS_5_C "Lasse Hueffler"
+#define AUTHORS_5_D "Lasse Hueffler"
 
 #define AUTHORS_6_A ""
 #define AUTHORS_6_B ""
