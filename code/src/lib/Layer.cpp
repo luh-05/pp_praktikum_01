@@ -204,4 +204,9 @@ const std::vector<std::vector<double>> &Layer::getDWeights() const {
 
 const std::vector<double> &Layer::getDBias() const { return dBias; }
 
+// custom
+const uint64_t &Layer::getLayerInputSize() const { return layerInputSize; }
+
+const uint64_t &Layer::getLayerOuputSize() const { return layerOutputSize; }
+
 } // namespace dnn

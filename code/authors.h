@@ -20,7 +20,7 @@ Example: #define AUTHORS_3_A "Tim Heldmann, Lukas Rothenberger"
 #define AUTHORS_6_A "Tom Schaefer, Laurin von Bergmann"
 #define AUTHORS_6_B "Tom Schaefer, Laurin von Bergmann"
 #define AUTHORS_6_C "Tom Schaefer"
-#define AUTHORS_6_D ""
+#define AUTHORS_6_D "Tom Schaefer"
 
 #define AUTHORS_7_A "Lasse Hueffler, Laurin von Bergmann, Tom Schaefer"
 #define AUTHORS_7_B "Lasse Hueffler, Laurin von Bergmann, Tom Schaefer"
