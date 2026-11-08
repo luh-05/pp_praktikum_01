@@ -11,6 +11,8 @@
 
 namespace dnn {
 
+// 6a
+
 Network::Network(
     std::vector<std::tuple<std::vector<std::vector<double>>,
                            std::vector<double>, ActivationFunction *>>
@@ -33,6 +35,8 @@ Network::~Network() {
   delete this->ownedLossFunction; // vllt nicht
 }
 
+// 6b
+
 Network &Network::addLayer(uint64_t inputDim, uint64_t outputDim,
                            ActivationFunction *activationFunction) {
   uint64_t layerID = this->layers.size();
@@ -47,6 +51,32 @@ const std::vector<double> &Network::getLayerInput(uint64_t layerId) const {
     return initialInput;
   }
   return layers.at(layerId - 1)->getActivationOutput();
+}
+
+// 6c
+
+void Network::fullForwardPropagation(const std::vector<double> &input) {
+  std::vector<double> nextInput = input;
+  for (auto &layer : this->layers) {
+    layer->forwardPropagation(nextInput);
+    nextInput = layer->getActivationOutput();
+  }
+  this->output = nextInput;
+}
+
+void Network::fullBackwardPropagation(
+    const std::vector<double> &predictedOutput,
+    const std::vector<double> &actualOutput) {
+  std::vector<double> dACurr =
+      this->ownedLossFunction->getGradient(predictedOutput, actualOutput);
+  for (size_t i = this->layers.size() - 1; i >= 0; --i) {
+    if (i == 0) {
+      this->layers.at(i)->backwardPropagation(dACurr, this->initialInput);
+    }
+    this->layers.at(i)->backwardPropagation(
+        dACurr, this->layers.at(i - 1)->getActivationOutput());
+    dACurr = this->layers.at(i)->getDPreviousLayerOutput();
+  }
 }
 
 // was here
