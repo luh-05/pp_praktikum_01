@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -70,9 +71,15 @@ void Layer::forwardPropagation(const std::vector<double> &previousLayerOutput) {
 void Layer::backwardPropagation(
     const std::vector<double> &dActivationOutput,
     const std::vector<double> &previousLayerOutput) {
+  // Throw std::logic_error when activationFunction is not set
+  if (!this->activationFunction) {
+    throw std::logic_error("no activation function");
+  }
 
+  // Create dPreActivation of size layerOutputSize
   auto dPreActivation = std::vector<double>(this->layerOutputSize);
 
+  // Calculate dPreActivation
   for (size_t i = 0; i < this->preActivationOutput.size(); i++) {
     auto &dPreAct = dPreActivation.at(i);
     const auto &dActOut = dActivationOutput.at(i);
@@ -86,12 +93,16 @@ void Layer::backwardPropagation(
   // for (auto &v : this->dWeights) {
   //   v = std::vector<double>(this->layerOutputSize);
   // }
-  this->dWeights = std::vector<std::vector<double>>();
-  for (size_t i = 0; i < this->layerOutputSize; i++) {
-    this->dWeights.push_back(std::vector<double>(this->layerOutputSize));
-  }
 
-  for (size_t j = 0; j < this->layerOutputSize; j++) {
+  // Create dWeights matrix of size layerOutputSize x layerInputsSize
+  this->dWeights = std::vector<std::vector<double>>(
+      this->layerOutputSize, std::vector<double>(layerInputSize, 0.0));
+  // for (size_t i = 0; i < this->layerOutputSize; i++) {
+  //   this->dWeights.push_back(std::vector<double>(this->layerInputSize, 0.0));
+  // }
+
+  // Calculate dWeights
+  for (size_t j = 0; j < this->layerInputSize; j++) {
     for (size_t i = 0; i < this->layerOutputSize; i++) {
       auto &dWeight = this->dWeights.at(i).at(j);
       const auto &dPreAct = dPreActivation.at(i);
@@ -101,31 +112,49 @@ void Layer::backwardPropagation(
     }
   }
 
-  for (size_t j = 0; j < this->layerOutputSize; j++) {
+  // Save dPreActivation in this->dBias
+  this->dBias = dPreActivation;
+
+  // Update accumulatedDWeights
+  for (size_t j = 0; j < this->layerInputSize; j++) {
     for (size_t i = 0; i < this->layerOutputSize; i++) {
       auto &accDWeight = this->accumulatedDWeights.at(i).at(j);
       const auto &dWeight = this->dWeights.at(i).at(j);
 
       accDWeight += dWeight;
     }
-    auto &accDBias = this->accumulatedDBias.at(j);
-    const auto &dBias = this->dBias.at(j);
-
-    accDBias = dBias;
   }
 
+  // if (this->accumulatedDBias.empty()) {
+  //   this->accumulatedDBias = std::vector<double>(dBias.size(), 0.0);
+  // }
+
+  // Update accumulatedDBias
+  for (size_t i = 0; i < this->dBias.size(); i++) {
+    auto &accDBias = this->accumulatedDBias.at(i);
+    const auto &dBias = this->dBias.at(i);
+
+    accDBias += dBias;
+  }
+
+  // Increment numProcessedSamples
   this->numProcessedSamples++;
 
-  this->dPreviousLayerOutput = std::vector<double>(this->layerOutputSize, 0.0);
+  // Initialize dPreviousLayerOutput to size layerInputSize with value 0.0
+  this->dPreviousLayerOutput = std::vector<double>(this->layerInputSize, 0.0);
 
-  for (size_t j = 0; j < this->layerOutputSize; j++) {
+  // Calculate dPreviousLaterOutput
+  for (size_t j = 0; j < this->layerInputSize; j++) {
+    // Initalize weightsColumn to size layerOutputSize
     auto weightsColumn = std::vector<double>(this->layerOutputSize);
 
+    // Calculate weightsColumn
     for (size_t i = 0; i < this->layerOutputSize; i++) {
       // Might be the wrong way around but I don't think so
       weightsColumn.at(i) = this->weights.at(i).at(j);
     }
 
+    // Set dPreviousLayerOutput
     auto &dPrevLayOut = this->dPreviousLayerOutput.at(j);
     dPrevLayOut = dnn::dotProduct(weightsColumn, dPreActivation);
   }
