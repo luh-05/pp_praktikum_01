@@ -73,12 +73,14 @@ void Network::fullBackwardPropagation(
   std::vector<double> dACurr =
       this->ownedLossFunction->getGradient(predictedOutput, actualOutput);
   for (size_t i = this->layers.size() - 1; i >= 0; --i) {
+    auto &thisLayer = this->layers.at(i);
     if (i == 0) {
-      this->layers.at(i)->backwardPropagation(dACurr, this->initialInput);
+      thisLayer->backwardPropagation(dACurr, this->initialInput);
+      return;
     }
-    this->layers.at(i)->backwardPropagation(
-        dACurr, this->layers.at(i - 1)->getActivationOutput());
-    dACurr = this->layers.at(i)->getDPreviousLayerOutput();
+    auto &prevLayer = this->layers.at(i - 1);
+    thisLayer->backwardPropagation(dACurr, prevLayer->getActivationOutput());
+    dACurr = thisLayer->getDPreviousLayerOutput();
   }
 }
 
