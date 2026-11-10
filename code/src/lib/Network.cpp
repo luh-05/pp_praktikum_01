@@ -60,11 +60,11 @@ const std::vector<double> &Network::getLayerInput(uint64_t layerId) const {
 // 6c
 
 void Network::fullForwardPropagation(const std::vector<double> &input) {
-  // this->initialInput = input;
-  std::vector<double> nextInput = input;
+  this->initialInput = input;
+  std::vector<double> nextInput = std::vector<double>(input);
   for (auto &layer : this->layers) {
     layer->forwardPropagation(nextInput);
-    nextInput = layer->getActivationOutput();
+    nextInput = std::vector<double>(layer->getActivationOutput());
   }
   this->output = nextInput;
 }
@@ -72,10 +72,14 @@ void Network::fullForwardPropagation(const std::vector<double> &input) {
 void Network::fullBackwardPropagation(
     const std::vector<double> &predictedOutput,
     const std::vector<double> &actualOutput) {
+  if (!this->ownedLossFunction) {
+    throw std::logic_error("ownedLossFunction not set");
+  }
 
   std::vector<double> dACurr =
       this->ownedLossFunction->getGradient(predictedOutput, actualOutput);
-  for (size_t i = this->layers.size() - 1; i >= 0; --i) {
+
+  for (int32_t i = this->layers.size() - 1; i >= 0; --i) {
     auto &thisLayer = this->layers.at(i);
     if (i == 0) {
       thisLayer->backwardPropagation(dACurr, this->initialInput);
@@ -84,9 +88,6 @@ void Network::fullBackwardPropagation(
     auto &prevLayer = this->layers.at(i - 1);
     thisLayer->backwardPropagation(dACurr, prevLayer->getActivationOutput());
     dACurr = thisLayer->getDPreviousLayerOutput();
-  }
-  if (!this->layers.empty()) {
-    this->layers.at(0)->backwardPropagation(dACurr, this->initialInput);
   }
 }
 
