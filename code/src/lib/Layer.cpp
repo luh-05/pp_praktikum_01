@@ -162,45 +162,59 @@ void Layer::backwardPropagation(
 void Layer::updateParameters(const std::vector<std::vector<double>> &dWeights,
                              const std::vector<double> &dBias,
                              double learningRate) {
-  for (size_t j = 0; j < this->layerOutputSize; j++) {
-    for (size_t i = 0; i < this->layerOutputSize; i++) {
+  for (size_t i = 0; i < dWeights.size(); i++) {
+    for (size_t j = 0; j < dWeights.at(i).size(); j++) {
       auto &weight = this->weights.at(i).at(j);
       const auto &dWeight = dWeights.at(i).at(j);
 
       weight -= learningRate * dWeight;
     }
+  }
 
-    auto &bias = this->bias.at(j);
-    const auto &dB = dBias.at(j);
+  for (size_t i = 0; i < dBias.size(); i++) {
+    auto &b = this->bias.at(i);
+    const auto &dB = dBias.at(i);
 
-    bias -= learningRate * dB;
+    b -= learningRate * dB;
   }
 }
 
 void Layer::commitToWeights(double learningRate) {
-  for (size_t j = 0; j < this->layerOutputSize; j++) {
-    for (size_t i = 0; i < this->layerOutputSize; i++) {
-      auto &accDWeight = this->accumulatedDWeights.at(i).at(j);
-
-      accDWeight /= numProcessedSamples;
+  for (auto &v : this->accumulatedDWeights) {
+    for (auto &v2 : v) {
+      v2 /= this->numProcessedSamples;
     }
-
-    auto &accDBias = this->accumulatedDBias.at(j);
-
-    accDBias /= numProcessedSamples;
   }
+  // for (size_t j = 0; j < this->layerInputSize; j++) {
+  //   for (size_t i = 0; i < this->layerOutputSize; i++) {
+  //     auto &accDWeight = this->accumulatedDWeights.at(i).at(j);
+  //
+  //     accDWeight /= numProcessedSamples;
+  //   }
+  // }
+  for (auto &v : this->accumulatedDBias) {
+    v /= this->numProcessedSamples;
+  }
+  // for (size_t i = 0; i < this->layerOutputSize; i++) {
+  //   auto &accDBias = this->accumulatedDBias.at(i);
+  //
+  //   accDBias /= numProcessedSamples;
+  // }
 
   this->updateParameters(this->dWeights, this->dBias, learningRate);
 
-  for (auto &v : this->accumulatedDWeights) {
-    for (auto &v2 : v) {
-      v2 = 0.0;
-    }
-  }
+  this->accumulatedDWeights = std::vector<std::vector<double>>(
+      this->layerOutputSize, std::vector<double>(this->layerInputSize, 0.0));
+  // for (auto &v : this->accumulatedDWeights) {
+  //   for (auto &v2 : v) {
+  //     v2 = 0.0;
+  //   }
+  // }
 
-  for (auto &v : this->accumulatedDBias) {
-    v = 0.0;
-  }
+  this->accumulatedDBias = std::vector<double>(this->layerOutputSize, 0.0);
+  // for (auto &v : this->accumulatedDBias) {
+  //   v = 0.0;
+  // }
 
   this->numProcessedSamples = 0;
 }
