@@ -82,9 +82,13 @@ void Layer::backwardPropagation(
         dActOut * this->getActivationFunction()->activationBackwards(preActOut);
   }
 
-  this->dWeights = std::vector<std::vector<double>>(this->layerOutputSize);
-  for (auto &v : this->dWeights) {
-    v = std::vector<double>(this->layerOutputSize);
+  // this->dWeights = std::vector<std::vector<double>>(this->layerOutputSize);
+  // for (auto &v : this->dWeights) {
+  //   v = std::vector<double>(this->layerOutputSize);
+  // }
+  this->dWeights = std::vector<std::vector<double>>();
+  for (size_t i = 0; i < this->layerOutputSize; i++) {
+    this->dWeights.push_back(std::vector<double>(this->layerOutputSize));
   }
 
   for (size_t j = 0; j < this->layerOutputSize; j++) {
