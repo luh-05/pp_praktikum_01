@@ -44,14 +44,16 @@ double BinaryCrossEntropy::getAccuracyValue(
   auto v = std::vector<double>(n);
 
   for (size_t i = 0; i < n; i++) {
-    auto vi = v.at(i);
-    vi = predictedOutput.at(i) > 0.5 ? 1 : 0;
+    auto &vi = v.at(i);
+    vi = predictedOutput.at(i) > 0.5 ? 1.0 : 0.0;
   }
 
   // why
   double correct = 0;
-  for (const auto &vi : v) {
-    correct += vi;
+  for (size_t i = 0; i < n; i++) {
+    const auto &vi = v.at(i);
+
+    correct += vi == actualOutput.at(i);
   }
 
   return correct / n;
