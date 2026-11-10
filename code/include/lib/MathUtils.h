@@ -13,17 +13,21 @@ double sum(const std::vector<double> &values);
 std::vector<double> encodeAsOneHot(double value, std::size_t numClasses);
 
 template <class T> std::vector<double> normalize(const std::vector<T> &values) {
-  auto n = std::vector<T>(values);
+  auto n = std::vector<double>();
 
-  auto *max = values;
-  for (const auto *v : values) {
-    if (*v > *max) {
-      max = v;
+  for (const auto &v : values) {
+    n.push_back(v);
+  }
+
+  auto *max = &values.at(0);
+  for (const auto &v : values) {
+    if (v > *max) {
+      max = &v;
     }
   }
 
   for (auto &v : n) {
-    v /= max;
+    v /= *max;
   }
 
   return n;
@@ -31,7 +35,12 @@ template <class T> std::vector<double> normalize(const std::vector<T> &values) {
 
 template <class T>
 std::vector<double> normalize(const std::vector<T> &values, int maxValue) {
-  auto n = std::vector<T>(values);
+  auto n = std::vector<double>();
+
+  for (const auto &v : values) {
+    n.push_back(v);
+  }
+
   for (auto &v : n) {
     v /= maxValue;
   }
