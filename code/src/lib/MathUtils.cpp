@@ -12,15 +12,15 @@ double dotProduct(const std::vector<double> &a, const std::vector<double> &b) {
     throw std::invalid_argument("Vectors are of different lengths");
   }
   double res = 0.0;
-  for (std::size_t i = 0; i < a.size(); ++i) {
-    res += a[i] * b[i];
+  for (size_t i = 0; i < a.size(); ++i) {
+    res += a.at(i) * b.at(i);
   }
   return res;
 }
 
 double sum(const std::vector<double> &value) {
   double res = 0.0;
-  for (const double &v : value) {
+  for (auto &v : value) {
     res += v;
   }
   return res;
