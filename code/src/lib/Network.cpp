@@ -8,6 +8,7 @@
 #include <exception>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <type_traits>
 #include <vector>
 
@@ -59,6 +60,7 @@ const std::vector<double> &Network::getLayerInput(uint64_t layerId) const {
 // 6c
 
 void Network::fullForwardPropagation(const std::vector<double> &input) {
+  // this->initialInput = input;
   std::vector<double> nextInput = input;
   for (auto &layer : this->layers) {
     layer->forwardPropagation(nextInput);
@@ -70,6 +72,7 @@ void Network::fullForwardPropagation(const std::vector<double> &input) {
 void Network::fullBackwardPropagation(
     const std::vector<double> &predictedOutput,
     const std::vector<double> &actualOutput) {
+
   std::vector<double> dACurr =
       this->ownedLossFunction->getGradient(predictedOutput, actualOutput);
   for (size_t i = this->layers.size() - 1; i >= 0; --i) {
@@ -81,6 +84,9 @@ void Network::fullBackwardPropagation(
     auto &prevLayer = this->layers.at(i - 1);
     thisLayer->backwardPropagation(dACurr, prevLayer->getActivationOutput());
     dACurr = thisLayer->getDPreviousLayerOutput();
+  }
+  if (!this->layers.empty()) {
+    this->layers.at(0)->backwardPropagation(dACurr, this->initialInput);
   }
 }
 
