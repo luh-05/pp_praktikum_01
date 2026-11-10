@@ -13,21 +13,22 @@ double sum(const std::vector<double> &values);
 std::vector<double> encodeAsOneHot(double value, std::size_t numClasses);
 
 template <class T> std::vector<double> normalize(const std::vector<T> &values) {
-  auto n = std::vector<double>();
+  auto n = std::vector<double>(values.size());
 
-  for (const auto &v : values) {
-    n.push_back(v);
+  for (size_t i = 0; i < values.size(); i++) {
+    n.at(i) = values.at(i);
   }
 
-  auto *max = &values.at(0);
-  for (const auto &v : values) {
-    if (v > *max) {
-      max = &v;
+  T max = values.at(0);
+  for (size_t i = 1; i < values.size(); i++) {
+    const T &v = values.at(i);
+    if (v > max) {
+      max = v;
     }
   }
 
   for (auto &v : n) {
-    v /= *max;
+    v /= max;
   }
 
   return n;
