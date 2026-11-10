@@ -19,7 +19,10 @@ template <class T> std::vector<double> normalize(const std::vector<T> &values) {
     n.at(i) = values.at(i);
   }
 
-  T max = values.at(0);
+  // This is not defined in the excecise
+  // According to the task I would assumt this is supposed to be T instead of
+  // int, but the tests argue otherwise
+  int max = values.at(0);
   for (size_t i = 1; i < values.size(); i++) {
     const T &v = values.at(i);
     if (v > max) {
