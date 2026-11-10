@@ -39,30 +39,4 @@ std::vector<double> encodeAsOneHot(double value, std::size_t numClasses) {
   return encoded;
 }
 
-template <class T> std::vector<double> normalize(const std::vector<T> &values) {
-  auto n = std::vector<T>(values);
-
-  auto *max = values;
-  for (const auto *v : values) {
-    if (*v > *max) {
-      max = v;
-    }
-  }
-
-  for (auto &v : n) {
-    v /= max;
-  }
-
-  return n;
-}
-
-template <class T>
-std::vector<double> normalize(const std::vector<T> &values, int maxValue) {
-  auto n = std::vector<T>(values);
-  for (auto &v : n) {
-    v /= maxValue;
-  }
-
-  return n;
-}
 } // namespace dnn
