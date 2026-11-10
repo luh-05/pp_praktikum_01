@@ -44,6 +44,7 @@ Network &Network::addLayer(uint64_t inputDim, uint64_t outputDim,
   uint64_t layerID = this->layers.size();
   this->layers.push_back(
       new Layer(layerID, nextSeed, inputDim, outputDim, activationFunction));
+  this->layers.at(layerID)->init();
   this->nextSeed += 1;
   return *this;
 }
