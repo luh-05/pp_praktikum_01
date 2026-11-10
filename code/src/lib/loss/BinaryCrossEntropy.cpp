@@ -33,7 +33,7 @@ double BinaryCrossEntropy::getCostValue(
     c = 1 - actualOutput.at(i);
   }
 
-  return (dotProduct(actualOutput, p) + dotProduct(r, q)) / n;
+  return -((dotProduct(actualOutput, p) + dotProduct(r, q)) / n);
 }
 
 double BinaryCrossEntropy::getAccuracyValue(
@@ -71,7 +71,7 @@ BinaryCrossEntropy::getGradient(const std::vector<double> &predictedOutput,
     const auto &predOut = predictedOutput.at(i);
     const auto clampProb = this->clampProbability(predOut);
 
-    gi = ((actOut / clampProb) - ((1 - actOut) / (1 - clampProb))) / n;
+    gi = -((actOut / clampProb) - ((1 - actOut) / (1 - clampProb))) / n;
   }
 
   return g;
