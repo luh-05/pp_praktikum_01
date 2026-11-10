@@ -22,8 +22,8 @@ Network::Network(
     LossFunction *lossFunction) {
   this->ownedLossFunction = lossFunction;
   for (size_t i = 0; i < layerParameters.size(); ++i) {
-    addLayer(std::get<0>(layerParameters.at(i)).size(),
-             std::get<0>(layerParameters.at(i)).at(0).size(),
+    addLayer(std::get<0>(layerParameters.at(i)).at(0).size(),
+             std::get<0>(layerParameters.at(i)).size(),
              std::get<2>(layerParameters.at(i)));
     this->layers.at(i)->setParameters(std::get<0>(layerParameters.at(i)),
                                       std::get<1>(layerParameters.at(i)));
