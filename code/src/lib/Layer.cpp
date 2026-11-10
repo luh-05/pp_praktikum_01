@@ -180,41 +180,37 @@ void Layer::updateParameters(const std::vector<std::vector<double>> &dWeights,
 }
 
 void Layer::commitToWeights(double learningRate) {
+  if (this->numProcessedSamples == 0)
+    return;
+
+  // std::cout << "lr: " << learningRate
+  //           << "; numSamples: " << this->numProcessedSamples << std::endl;
+  //
+  // std::cout << "weights:" << std::endl;
   for (auto &v : this->accumulatedDWeights) {
     for (auto &v2 : v) {
+      // std::cout << v2 << ", ";
       v2 /= this->numProcessedSamples;
     }
+
+    // std::cout << std::endl;
   }
-  // for (size_t j = 0; j < this->layerInputSize; j++) {
-  //   for (size_t i = 0; i < this->layerOutputSize; i++) {
-  //     auto &accDWeight = this->accumulatedDWeights.at(i).at(j);
-  //
-  //     accDWeight /= numProcessedSamples;
-  //   }
-  // }
+  // std::cout << std::endl;
+
+  // std::cout << "biases:" << std::endl;
   for (auto &v : this->accumulatedDBias) {
+    // std::cout << v << ", ";
     v /= this->numProcessedSamples;
   }
-  // for (size_t i = 0; i < this->layerOutputSize; i++) {
-  //   auto &accDBias = this->accumulatedDBias.at(i);
-  //
-  //   accDBias /= numProcessedSamples;
-  // }
+  // std::cout << std::endl;
 
-  this->updateParameters(this->dWeights, this->dBias, learningRate);
+  this->updateParameters(this->accumulatedDWeights, this->accumulatedDBias,
+                         learningRate);
 
   this->accumulatedDWeights = std::vector<std::vector<double>>(
       this->layerOutputSize, std::vector<double>(this->layerInputSize, 0.0));
-  // for (auto &v : this->accumulatedDWeights) {
-  //   for (auto &v2 : v) {
-  //     v2 = 0.0;
-  //   }
-  // }
 
   this->accumulatedDBias = std::vector<double>(this->layerOutputSize, 0.0);
-  // for (auto &v : this->accumulatedDBias) {
-  //   v = 0.0;
-  // }
 
   this->numProcessedSamples = 0;
 }
