@@ -44,3 +44,4 @@ Für Neovim intallierte plugins:
 - which-key
 
 Lazyvim wurde bis auf das Plugin "hardtime" bei der Standardkonfiguration belassen.
+Es enthält keine KI features und es wurden auch keine installiert/verwendet.
