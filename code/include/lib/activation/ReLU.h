@@ -4,7 +4,15 @@
 
 #include <string>
 
+namespace dnn {
 
-class ReLU {
+class ReLU : public ActivationFunction {
+public:
+  ~ReLU() {};
+
+  virtual double activation(double x);
+  virtual double activationBackwards(double x);
+  virtual std::string getName() const;
 };
 
+} // namespace dnn
