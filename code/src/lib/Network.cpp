@@ -117,42 +117,58 @@ void Network::trainBatch(const std::vector<std::vector<double>> &inputs,
 
   // idk if these are the right checks the task wants. If we remove,
   // Layer::getLayerInputSize/OutputSize can be removed too
-  if (this->layers.empty()) {
-    throw std::logic_error("No Layers are specified for this Network");
-  }
-  for (size_t i = 0; i < inputs.size(); ++i) {
-    if (inputs.at(i).size() != this->layers.front()->getLayerInputSize()) {
-      throw std::invalid_argument("Size of inputs vectors do not match the "
-                                  "first layers required input size.");
+  // if (this->layers.empty()) {
+  //   throw std::logic_error("No Layers are specified for this Network");
+  // }
+  // for (size_t i = 0; i < inputs.size(); ++i) {
+  //   if (inputs.at(i).size() != this->layers.front()->getLayerInputSize()) {
+  //     throw std::invalid_argument("Size of inputs vectors do not match the "
+  //                                 "first layers required input size.");
+  //   }
+  //   if (actualOutputs.at(i).size() !=
+  //       this->layers.back()->getLayerOuputSize()) {
+  //     throw std::invalid_argument("Size of actualOutputs vectors do not match
+  //     "
+  //                                 "the last layers output size.");
+  //   }
+  // }
+  this->costHistory = std::vector<double>(epochs, 0.0);
+  this->accuracyHistory = std::vector<double>(epochs, 0.0);
+
+  for (size_t j = 0; j < epochs; j++) {
+
+    double epochCost = 0.0;
+    double epochAccuracy = 0.0;
+    bool uncommitedWeights = false;
+
+    for (size_t i = 0; i < inputs.size(); i++) {
+      this->fullForwardPropagation(inputs.at(i));
+
+      const std::vector<double> &predictedOutput = this->output;
+      epochCost += this->ownedLossFunction->getCostValue(predictedOutput,
+                                                         actualOutputs.at(i));
+      epochAccuracy += this->ownedLossFunction->getAccuracyValue(
+          predictedOutput, actualOutputs.at(i));
+
+      uncommitedWeights = true;
+      this->fullBackwardPropagation(predictedOutput, actualOutputs.at(i));
+      if (i % batchSize == 0) {
+        for (auto &v : this->layers) {
+          v->commitToWeights(learningRate);
+        }
+        uncommitedWeights = false;
+      }
     }
-    if (actualOutputs.at(i).size() !=
-        this->layers.back()->getLayerOuputSize()) {
-      throw std::invalid_argument("Size of actualOutputs vectors do not match "
-                                  "the last layers output size.");
-    }
-  }
 
-  this->costHistory = std::vector<double>(inputs.size(), 0.0);
-  this->accuracyHistory = std::vector<double>(inputs.size(), 0.0);
+    if (uncommitedWeights) {
 
-  for (size_t i = 0; i < inputs.size(); ++i) {
-    this->fullForwardPropagation(inputs.at(i));
-
-    const std::vector<double> &predictedOutput = this->output;
-    double epochCost = this->ownedLossFunction->getCostValue(
-        predictedOutput, actualOutputs.at(i));
-    double epochAccuracy = this->ownedLossFunction->getAccuracyValue(
-        predictedOutput, actualOutputs.at(i));
-
-    this->fullBackwardPropagation(predictedOutput, actualOutputs.at(i));
-    if (i + 1 % batchSize == 0) {
       for (auto &v : this->layers) {
         v->commitToWeights(learningRate);
       }
     }
 
-    this->costHistory.at(i) = epochCost;
-    this->accuracyHistory.at(i) = epochAccuracy;
+    this->costHistory.at(j) = epochCost / inputs.size();
+    this->accuracyHistory.at(j) = epochAccuracy / inputs.size();
   }
 }
 
@@ -178,12 +194,10 @@ double Network::computeAccuracy(
   double totalCorrect = 0.0;
   for (size_t i = 0; i < inputs.size(); ++i) {
     this->fullForwardPropagation(inputs.at(i));
-    if (this->ownedLossFunction->getAccuracyValue(this->output,
-                                                  actualOutputs.at(i)) == 0.0) {
-      totalCorrect += 1;
-    }
+    totalCorrect += this->ownedLossFunction->getAccuracyValue(
+        this->output, actualOutputs.at(i));
   }
-  return totalCorrect / (inputs.size() - 1);
+  return totalCorrect / inputs.size();
 }
 
 // was here
