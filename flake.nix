@@ -29,6 +29,7 @@
           cloc
           spdlog
           gtest
+          valgrind
         ];
       in
       {

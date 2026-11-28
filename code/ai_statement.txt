@@ -1,4 +1,4 @@
-Es wurden in der Bearbeitung nur herkömmiche kontextbezogene code-completion/linting systeme verwendet.
+Es wurden in der Bearbeitung nur herkömmiche kontextbezogene code-completion/lsp systeme verwendet.
 
 Die verwendeten Editoren sind Microsoft Visual Studio 26 und Neovim/Lazyvim.
 
