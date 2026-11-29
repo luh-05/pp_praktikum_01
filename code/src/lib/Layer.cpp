@@ -89,17 +89,9 @@ void Layer::backwardPropagation(
         dActOut * this->getActivationFunction()->activationBackwards(preActOut);
   }
 
-  // this->dWeights = std::vector<std::vector<double>>(this->layerOutputSize);
-  // for (auto &v : this->dWeights) {
-  //   v = std::vector<double>(this->layerOutputSize);
-  // }
-
   // Create dWeights matrix of size layerOutputSize x layerInputsSize
   this->dWeights = std::vector<std::vector<double>>(
       this->layerOutputSize, std::vector<double>(layerInputSize, 0.0));
-  // for (size_t i = 0; i < this->layerOutputSize; i++) {
-  //   this->dWeights.push_back(std::vector<double>(this->layerInputSize, 0.0));
-  // }
 
   // Calculate dWeights
   for (size_t j = 0; j < this->layerInputSize; j++) {
@@ -124,10 +116,6 @@ void Layer::backwardPropagation(
       accDWeight += dWeight;
     }
   }
-
-  // if (this->accumulatedDBias.empty()) {
-  //   this->accumulatedDBias = std::vector<double>(dBias.size(), 0.0);
-  // }
 
   // Update accumulatedDBias
   for (size_t i = 0; i < this->dBias.size(); i++) {
@@ -183,26 +171,14 @@ void Layer::commitToWeights(double learningRate) {
   if (this->numProcessedSamples == 0)
     return;
 
-  // std::cout << "lr: " << learningRate
-  //           << "; numSamples: " << this->numProcessedSamples << std::endl;
-  //
-  // std::cout << "weights:" << std::endl;
   for (auto &v : this->accumulatedDWeights) {
     for (auto &v2 : v) {
-      // std::cout << v2 << ", ";
       v2 /= this->numProcessedSamples;
     }
-
-    // std::cout << std::endl;
   }
-  // std::cout << std::endl;
-
-  // std::cout << "biases:" << std::endl;
   for (auto &v : this->accumulatedDBias) {
-    // std::cout << v << ", ";
     v /= this->numProcessedSamples;
   }
-  // std::cout << std::endl;
 
   this->updateParameters(this->accumulatedDWeights, this->accumulatedDBias,
                          learningRate);
@@ -246,10 +222,5 @@ const std::vector<std::vector<double>> &Layer::getDWeights() const {
 }
 
 const std::vector<double> &Layer::getDBias() const { return dBias; }
-
-// custom
-// const uint64_t &Layer::getLayerInputSize() const { return layerInputSize; }
-
-// const uint64_t &Layer::getLayerOuputSize() const { return layerOutputSize; }
 
 } // namespace dnn

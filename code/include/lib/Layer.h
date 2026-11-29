@@ -60,10 +60,6 @@ public:
   const std::vector<std::vector<double>> &getDWeights() const;
   const std::vector<double> &getDBias() const;
 
-  // custom
-  const uint64_t &getLayerInputSize() const;
-  const uint64_t &getLayerOuputSize() const;
-
 private:
   uint64_t id;
   std::string name;

@@ -36,7 +36,7 @@ Network::~Network() {
   for (auto *l : this->layers) {
     delete l;
   }
-  delete this->ownedLossFunction; // vllt nicht
+  delete this->ownedLossFunction;
 }
 
 // 6b
@@ -112,27 +112,15 @@ void Network::trainBatch(const std::vector<std::vector<double>> &inputs,
         "Size mismatch between inputs and actualOutputs.");
   }
   if (batchSize == 0) {
-    throw std::invalid_argument(
-        "Parameter 'batchSize' is not allowed to be zero.");
+    throw std::invalid_argument("Parameter 'batchSize' invalid.");
   }
 
   // idk if these are the right checks the task wants. If we remove,
   // Layer::getLayerInputSize/OutputSize can be removed too
-  // if (this->layers.empty()) {
-  //   throw std::logic_error("No Layers are specified for this Network");
-  // }
-  // for (size_t i = 0; i < inputs.size(); ++i) {
-  //   if (inputs.at(i).size() != this->layers.front()->getLayerInputSize()) {
-  //     throw std::invalid_argument("Size of inputs vectors do not match the "
-  //                                 "first layers required input size.");
-  //   }
-  //   if (actualOutputs.at(i).size() !=
-  //       this->layers.back()->getLayerOuputSize()) {
-  //     throw std::invalid_argument("Size of actualOutputs vectors do not match
-  //     "
-  //                                 "the last layers output size.");
-  //   }
-  // }
+  if (this->layers.empty()) {
+    throw std::logic_error("No Layers are specified for this Network");
+  }
+
   this->costHistory = std::vector<double>(epochs, 0.0);
   this->accuracyHistory = std::vector<double>(epochs, 0.0);
 
@@ -189,8 +177,6 @@ double Network::computeAccuracy(
     throw std::invalid_argument(
         "Size mismatch between inputs and actualOutputs.");
   }
-
-  // put same error checks from trainBatch() here if they are correct
 
   double totalCorrect = 0.0;
   for (size_t i = 0; i < inputs.size(); ++i) {
